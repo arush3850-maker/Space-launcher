@@ -1,83 +1,31 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e9edf6">
-  <title>Space Launcher</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="launcher">
-    <header class="top">
-      <section class="time-panel">
-        <div class="time-line"><span id="hour">07</span><small>Hour</small></div>
-        <div class="weekday" id="weekday">Friday</div>
-        <div class="date-line"><span id="date">2026-12-16</span><em id="month">December</em></div>
-        <div class="minutes-line"><small>Min</small><span id="minutes">42</span></div>
-      </section>
-      <section class="tall-widgets">
-        <button class="pill timing" id="timingWidget" aria-label="Focus timer">
-          <span class="wave"></span><span class="timing-label">Timing<br><b id="focusValue">66%</b></span>
-        </button>
-        <div class="pill utility">
-          <button class="bubble" id="messageButton" aria-label="Messages">•••</button>
-          <div class="thin-line"></div>
-          <div class="calc-grid">
-            <button data-calc="+">+</button><button data-calc="-">−</button>
-            <button data-calc="×">×</button><button data-calc="=">=</button>
-          </div>
-        </div>
-      </section>
-    </header>
-
-    <section class="quick-row">
-      <button class="space-strip" id="spaceButton" aria-label="Space collection">
-        <span class="planet">◉</span><span class="orbit">✧　🚀　✦</span><span class="planet">◉</span>
-      </button>
-      <button class="soft-shortcut" id="photoButton"><span class="photo-icon">▰</span><small>Photo</small></button>
-      <button class="soft-shortcut" id="contactsButton"><span class="contact-icon">♟</span><small>Contacts</small></button>
-    </section>
-
-    <section class="calendar-widget">
-      <div class="days" id="days"></div>
-      <div class="dates" id="dates"></div>
-    </section>
-
-    <section class="middle-row">
-      <button class="battery-widget" id="batteryWidget">
-        <span class="bolt">ϟ</span><span class="service">Service</span><strong id="batteryPercent">90</strong>
-        <span class="battery"><i id="batteryFill"></i></span>
-      </button>
-      <div class="astronaut-wrap" aria-label="Astronaut illustration">
-        <img src="assets/astronaut.svg" alt="Cute astronaut floating in space">
-      </div>
-    </section>
-
-    <section class="lower-row">
-      <button class="analog-widget" id="clockWidget" aria-label="Open clock">
-        <div class="clock-face">
-          <div class="clock-number n12">12</div><div class="clock-number n1">1</div><div class="clock-number n2">2</div>
-          <div class="clock-number n3">3</div><div class="clock-number n4">4</div><div class="clock-number n5">5</div>
-          <div class="clock-number n6">6</div><div class="clock-number n7">7</div><div class="clock-number n8">8</div>
-          <div class="clock-number n9">9</div><div class="clock-number n10">10</div><div class="clock-number n11">11</div>
-          <span class="hand hour-hand" id="hourHand"></span><span class="hand minute-hand" id="minuteHand"></span><span class="hub"></span>
-        </div>
-      </button>
-      <button class="universe-widget" id="universeButton"><span>The Universe</span><b>◉</b></button>
-    </section>
-
-    <footer class="dock">
-      <button class="dock-button" id="phoneButton" aria-label="Phone">☎</button>
-      <div class="page-indicator"><span class="chevron">⌃</span><div><i class="active"></i><i></i><i></i></div></div>
-      <button class="dock-button" id="cameraButton" aria-label="Camera">▣</button>
-    </footer>
-    <input type="file" id="photoPicker" accept="image/*" hidden>
-    <div class="toast" id="toast" role="status"></div>
-    <div class="modal" id="modal" aria-hidden="true">
-      <div class="modal-card"><button class="modal-close" id="modalClose">×</button><h2 id="modalTitle">Quick tool</h2><div id="modalBody"></div></div>
-    </div>
-  </main>
-  <script src="script.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9edf6"><title>Orbit Space Launcher</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="launcher">
+<section class="top">
+ <div class="digital">
+  <div class="hour"><span id="hour">07</span><small>Hour</small></div><div class="weekday" id="weekday">Friday</div>
+  <div class="date"><span id="date">2026-12-17</span><em id="month">December</em></div>
+  <div class="minute"><small>Min</small><span id="minutes">37</span></div><span class="planet">🪐</span>
+ </div>
+ <div class="tall">
+  <button class="raised focus" id="focus"><i class="wave"></i><span>Timing<strong>66%</strong></span></button>
+  <div class="raised tools"><button id="messages" class="bubble">•••</button><i class="line"></i><div class="calc"><button data-op="-">−</button><button data-op="+">+</button><button data-op="×">×</button><button data-op="÷">=</button></div></div>
+ </div>
+</section>
+<section class="shortcuts">
+ <button class="space" id="space"> <span>◉</span><b>✧　♧　🚀　✦</b><span>◉</span></button>
+ <button class="app" id="photo"><b>▣</b><small>Photo</small></button><button class="app" id="contacts"><b>♟</b><small>Contacts</small></button>
+</section>
+<section class="calendar"><div class="days" id="days"></div><div class="dates" id="dates"></div></section>
+<section class="middle">
+ <button class="battery" id="battery"><b>ϟ</b><small>Service</small><strong id="percent">90</strong><i class="battery-shell"><em id="fill"></em></i></button>
+ <div class="astronaut"><img src="assets/astronaut.svg" alt="Astronaut"></div>
+</section>
+<section class="bottom">
+ <button class="analog"><div class="dial"><span class="n n12">12</span><span class="n n1">1</span><span class="n n2">2</span><span class="n n3">3</span><span class="n n4">4</span><span class="n n5">5</span><span class="n n6">6</span><span class="n n7">7</span><span class="n n8">8</span><span class="n n9">9</span><span class="n n10">10</span><span class="n n11">11</span><i id="hh"></i><i id="mm"></i><b></b></div></button>
+ <button class="universe" id="universe"><span>The Universe</span><b>◉</b></button>
+</section>
+<footer class="dock"><button id="phone">☎</button><div class="dots"><b>⌃</b><span><i class="active"></i><i></i><i></i></span></div><button id="camera">◎</button></footer>
+<input type="file" id="picker" accept="image/*" hidden><div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="panel"><button id="close">×</button><h3 id="title"></h3><div id="body"></div></div></div>
+</main><script src="script.js"></script></body></html>
