@@ -1,170 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07132f">
-  <title>Orbit Space Launcher</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-  <main class="launcher" id="launcher">
-
-    <!-- Home Screen -->
-    <header class="top-bar">
-      <div>
-        <p class="greeting">WELCOME TO YOUR SPACE</p>
-        <h1 class="hello">Hi Kaushal <span>✦</span></h1>
-        <p id="date">Loading date...</p>
-      </div>
-
-      <div class="planet" aria-label="Saturn">🪐</div>
-    </header>
-
-    <!-- Clock and Battery -->
-    <section class="clock-section">
-      <div class="digital-clock">
-        <span id="time">00:00</span>
-        <small id="ampm">AM</small>
-      </div>
-
-      <div class="analog-clock">
-        <div class="clock-hand hour-hand" id="hourHand"></div>
-        <div class="clock-hand minute-hand" id="minuteHand"></div>
-        <div class="clock-hand second-hand" id="secondHand"></div>
-        <div class="clock-center"></div>
-      </div>
-    </section>
-
-    <section class="battery-card">
-      <div>
-        <p>BATTERY STATUS</p>
-        <h2 id="batteryLevel">Checking...</h2>
-      </div>
-      <span class="battery-icon">🔋</span>
-    </section>
-
-    <!-- Calendar -->
-    <section class="calendar-card">
-      <div class="section-heading">
-        <h2>Calendar</h2>
-        <span>📅</span>
-      </div>
-      <div id="calendar"></div>
-    </section>
-
-    <!-- Quick Shortcuts -->
-    <section class="shortcuts-section">
-      <div class="section-heading">
-        <h2>Quick Access</h2>
-        <button id="addShortcut" type="button">＋</button>
-      </div>
-
-      <div class="shortcuts">
-        <button class="app-shortcut" data-app="phone" type="button">
-          <span>📞</span>
-          <small>Phone</small>
-        </button>
-
-        <button class="app-shortcut" data-app="messages" type="button">
-          <span>💬</span>
-          <small>Messages</small>
-        </button>
-
-        <button class="app-shortcut" data-app="camera" type="button">
-          <span>📷</span>
-          <small>Camera</small>
-        </button>
-
-        <button class="app-shortcut" data-app="photos" type="button">
-          <span>🖼️</span>
-          <small>Photos</small>
-        </button>
-      </div>
-    </section>
-
-    <!-- Focus Widget -->
-    <section class="focus-card">
-      <div class="section-heading">
-        <h2>Focus Space</h2>
-        <span>🚀</span>
-      </div>
-      <p>Take a moment and focus on your goals.</p>
-      <div id="focusTimer">25:00</div>
-      <button id="focusStart" type="button">Start Focus</button>
-      <button id="focusReset" type="button">Reset</button>
-    </section>
-
-    <!-- Astronaut -->
-    <section class="astronaut-section">
-      <img src="assets/astronaut.svg" alt="Astronaut floating in space">
-      <p>Explore beyond limits.</p>
-    </section>
-
-    <!-- Bottom Dock -->
-    <nav class="bottom-dock">
-      <button data-app="phone" type="button" aria-label="Phone">📞</button>
-      <button data-app="messages" type="button" aria-label="Messages">💬</button>
-      <button data-app="camera" type="button" aria-label="Camera">📷</button>
-      <button id="openVault" type="button" aria-label="Hidden Space">🔐</button>
-    </nav>
-
-    <p class="swipe-hint">Swipe up or left to explore apps ↑</p>
-
-  </main>
-
-  <!-- App Drawer -->
-  <section class="drawer" id="drawer">
-    <div class="drawer-header">
-      <button id="drawerBack" type="button">←</button>
-      <h2>Explore Apps</h2>
-      <span>✦</span>
-    </div>
-
-    <input
-      type="search"
-      id="appSearch"
-      placeholder="Search apps..."
-      autocomplete="off"
-    >
-
-    <div class="app-grid" id="appGrid"></div>
-  </section>
-
-  <!-- Hidden Space -->
-  <section class="vault" id="vault">
-    <div class="vault-header">
-      <button id="vaultBack" type="button">←</button>
-      <h2>Hidden Space 🔐</h2>
-    </div>
-
-    <p>Your private notes and saved media.</p>
-
-    <div id="vaultContent"></div>
-
-    <button id="vaultAddNote" type="button">＋ Add Note</button>
-    <button id="vaultAddMedia" type="button">＋ Add Photo / Video</button>
-
-    <input
-      type="file"
-      id="vaultPicker"
-      accept="image/*,video/*"
-      hidden
-    >
-  </section>
-
-  <!-- App Modal -->
-  <div class="modal" id="appModal">
-    <div class="modal-content">
-      <button id="modalClose" type="button">✕</button>
-      <div id="modalBody"></div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div class="toast" id="toast"></div>
-
-  <script src="script.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9edf6"><title>Orbit Space Launcher</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="launcher">
+<section class="top">
+ <div class="digital">
+  <div class="hour"><span id="hour">07</span><small>Hour</small></div><div class="weekday" id="weekday">Friday</div>
+  <div class="date"><span id="date">2026-12-17</span><em id="month">December</em></div>
+  <div class="minute"><small>Min</small><span id="minutes">37</span></div><span class="planet">🪐</span>
+ </div>
+ <div class="tall">
+  <button class="raised focus" id="focus"><i class="wave"></i><span>Timing<strong>66%</strong></span></button>
+  <div class="raised tools"><button id="messages" class="bubble">•••</button><i class="line"></i><div class="calc"><button data-op="-">−</button><button data-op="+">+</button><button data-op="×">×</button><button data-op="÷">=</button></div></div>
+ </div>
+</section>
+<section class="shortcuts">
+ <button class="space" id="space"> <span>◉</span><b>✧　♧　🚀　✦</b><span>◉</span></button>
+ <button class="app" id="photo"><b>▣</b><small>Photo</small></button><button class="app" id="contacts"><b>♟</b><small>Contacts</small></button>
+</section>
+<section class="calendar"><div class="days" id="days"></div><div class="dates" id="dates"></div></section>
+<section class="middle">
+ <button class="battery" id="battery"><b>ϟ</b><small>Service</small><strong id="percent">90</strong><i class="battery-shell"><em id="fill"></em></i></button>
+ <div class="astronaut"><img src="assets/astronaut.svg" alt="Astronaut"></div>
+</section>
+<section class="bottom">
+ <button class="analog"><div class="dial"><span class="n n12">12</span><span class="n n1">1</span><span class="n n2">2</span><span class="n n3">3</span><span class="n n4">4</span><span class="n n5">5</span><span class="n n6">6</span><span class="n n7">7</span><span class="n n8">8</span><span class="n n9">9</span><span class="n n10">10</span><span class="n n11">11</span><i id="hh"></i><i id="mm"></i><b></b></div></button>
+ <button class="universe" id="universe"><span>The Universe</span><b>◉</b></button>
+</section>
+<footer class="dock"><button id="phone">☎</button><div class="dots"><b>⌃</b><span><i class="active"></i><i></i><i></i></span></div><button id="camera">◎</button></footer>
+<input type="file" id="picker" accept="image/*" hidden><div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="panel"><button id="close">×</button><h3 id="title"></h3><div id="body"></div></div></div>
+</main><script src="script.js"></script></body></html>
