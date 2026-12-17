@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9edf6"><title>Orbit Space Launcher</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#e9edf6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9edf6"><title>Orbit Space Launcher</title><link rel="stylesheet" href="style.css"></head>
 <body><main class="launcher">
 <section class="top">
  <div class="digital">
@@ -28,4 +32,13 @@
 <footer class="dock"><button id="phone">☎</button><div class="dots"><b>⌃</b><span><i class="active"></i><i></i><i></i></span></div><button id="camera">◎</button></footer>
 <input type="file" id="picker" accept="image/*" hidden><div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="panel"><button id="close">×</button><h3 id="title"></h3><div id="body"></div></div></div>
-</main><script src="script.js"></script></body></html>
+</main><script src="script.js"></script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.log("PWA:", error));
+  });
+}
+</script>
+</body>
+</html>
