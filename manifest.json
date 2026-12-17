@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "Space Launcher",
+  "short_name": "Space",
+  "description": "Your personal space-themed launcher",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9edf6",
+  "theme_color": "#e9edf6",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
