@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9edf6"><title>Orbit Space Launcher</title><link rel="stylesheet" href="style.css"></head>
-<body><main class="launcher">
+<body><main class="launcher" id="launcher">
 <section class="top">
  <div class="digital">
   <div class="hour"><span id="hour">07</span><small>Hour</small></div><div class="weekday" id="weekday">Friday</div>
@@ -25,7 +25,17 @@
  <button class="analog"><div class="dial"><span class="n n12">12</span><span class="n n1">1</span><span class="n n2">2</span><span class="n n3">3</span><span class="n n4">4</span><span class="n n5">5</span><span class="n n6">6</span><span class="n n7">7</span><span class="n n8">8</span><span class="n n9">9</span><span class="n n10">10</span><span class="n n11">11</span><i id="hh"></i><i id="mm"></i><b></b></div></button>
  <button class="universe" id="universe"><span>The Universe</span><b>◉</b></button>
 </section>
-<footer class="dock"><button id="phone">☎</button><div class="dots"><b>⌃</b><span><i class="active"></i><i></i><i></i></span></div><button id="camera">◎</button></footer>
-<input type="file" id="picker" accept="image/*" hidden><div class="toast" id="toast"></div>
+<footer class="dock"><button id="phone">☎</button><div class="dots"><b id="drawerToggle" role="button" aria-label="Open app drawer" tabindex="0">⌃</b><span><i class="active"></i><i></i><i></i></span></div><button id="camera">◎</button></footer>
+<section class="app-drawer" id="appDrawer" aria-hidden="true">
+  <div class="drawer-handle" id="drawerHandle"><span></span></div>
+  <div class="drawer-top">
+    <div><strong>All apps</strong><small id="appCount">0 apps</small></div>
+    <button class="drawer-add" id="addApp" type="button" aria-label="Add app">＋</button>
+  </div>
+  <input class="app-search" id="appSearch" type="search" placeholder="Search apps..." autocomplete="off">
+  <div class="app-grid" id="appGrid"></div>
+  <p class="drawer-hint">Add and manage your own app shortcuts</p>
+</section>
+<input type="file" id="picker" accept="image/*" capture="environment" hidden><div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="panel"><button id="close">×</button><h3 id="title"></h3><div id="body"></div></div></div>
 </main><script src="script.js"></script></body></html>
