@@ -1,86 +1,31 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#e9edf6">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Orbit Space Launcher</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main class="launcher" id="launcher">
-  <div class="mode-switch" aria-label="Launcher appearance">
-    <button class="mode-btn active" data-mode="solid">3D SPACE</button>
-    <button class="mode-btn" data-mode="glass">GLASS</button>
-  </div>
-  <section class="top">
-    <div class="digital">
-      <div class="hour"><span id="hour">07</span><small>Hour</small></div>
-      <div class="weekday" id="weekday">Friday</div>
-      <div class="date"><span id="date">2026-12-17</span><em id="month">December</em></div>
-      <div class="minute"><small>Min</small><span id="minutes">37</span></div>
-      <span class="planet">🪐</span>
-    </div>
-    <div class="tall">
-      <button class="raised focus" id="focus"><i class="wave"></i><span>Timing<strong>66%</strong></span></button>
-      <div class="raised tools"><button id="messages" class="bubble">•••</button><i class="line"></i><div class="calc"><button data-op="-">−</button><button data-op="+">+</button><button data-op="×">×</button><button data-op="÷">=</button></div></div>
-    </div>
-  </section>
-  <section class="shortcuts">
-    <button class="space" id="space"><span>◉</span><b>✧　♧　🚀　✦</b><span>◉</span></button>
-    <button class="app" id="photo"><b>▣</b><small>Photo</small></button>
-    <button class="app" id="contacts"><b>♟</b><small>Contacts</small></button>
-  </section>
-  <section class="calendar"><div class="days" id="days"></div><div class="dates" id="dates"></div></section>
-  <section class="middle">
-    <button class="battery" id="battery"><b>ϟ</b><small>Service</small><strong id="percent">90</strong><i class="battery-shell"><em id="fill"></em></i></button>
-    <div class="astronaut"><img src="assets/astronaut.svg" alt="Astronaut"></div>
-  </section>
-  <section class="bottom">
-    <button class="analog" aria-label="Analog clock"><div class="dial"><span class="n n12">12</span><span class="n n1">1</span><span class="n n2">2</span><span class="n n3">3</span><span class="n n4">4</span><span class="n n5">5</span><span class="n n6">6</span><span class="n n7">7</span><span class="n n8">8</span><span class="n n9">9</span><span class="n n10">10</span><span class="n n11">11</span><i id="hh"></i><i id="mm"></i><b></b></div></button>
-    <button class="universe" id="universe"><span>The Universe</span><b>◉</b></button>
-  </section>
-  <footer class="dock">
-    <button id="phone" aria-label="Phone">☎</button>
-    <div class="dots">
-      <button id="drawerToggle" class="drawer-arrow" aria-label="Open app drawer" aria-expanded="false">⌃</button>
-      <span><i class="active"></i><i></i><i></i></span>
-    </div>
-    <button id="camera" aria-label="Camera">◎</button>
-  </footer>
-
-  <section class="app-drawer" id="appDrawer" aria-hidden="true">
-    <div class="drawer-head"><div><small>ORBIT SPACE</small><h2>Applications</h2></div><button id="drawerClose" aria-label="Close app drawer">×</button></div>
-    <div class="drawer-search">⌕ <span>Explore your apps</span></div>
-    <div class="app-grid" id="appGrid">
-      <button class="drawer-app" data-app="Phone"><b>☎</b><span>Phone</span></button>
-      <button class="drawer-app" data-app="Messages"><b>▤</b><span>Messages</span></button>
-      <button class="drawer-app" data-app="Camera"><b>◎</b><span>Camera</span></button>
-      <button class="drawer-app" data-app="Photos"><b>▣</b><span>Photos</span></button>
-      <button class="drawer-app" data-app="Contacts"><b>♟</b><span>Contacts</span></button>
-      <button class="drawer-app" data-app="Settings"><b>⚙</b><span>Settings</span></button>
-      <button class="drawer-app" data-app="Browser"><b>◉</b><span>Browser</span></button>
-      <button class="drawer-app" data-app="Music"><b>♫</b><span>Music</span></button>
-      <button class="drawer-app" data-app="Calendar"><b>▦</b><span>Calendar</span></button>
-      <button class="drawer-app" data-app="Files"><b>▱</b><span>Files</span></button>
-      <button class="drawer-app" data-app="Clock"><b>◷</b><span>Clock</span></button>
-      <button class="drawer-app" data-app="Play Store"><b>▷</b><span>Play Store</span></button>
-    </div>
-    <div class="drawer-foot">Tap the arrow again to return home</div>
-  </section>
-  <input type="file" id="picker" accept="image/*" hidden>
-  <div class="toast" id="toast"></div>
-  <div class="modal" id="modal"><div class="panel"><button id="close">×</button><h3 id="title"></h3><div id="body"></div></div></div>
-</main>
-<script src="script.js"></script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.log("PWA:", error)));
-}
-</script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9edf6"><title>Orbit Space Launcher</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="launcher">
+<section class="top">
+ <div class="digital">
+  <div class="hour"><span id="hour">07</span><small>Hour</small></div><div class="weekday" id="weekday">Friday</div>
+  <div class="date"><span id="date">2026-12-17</span><em id="month">December</em></div>
+  <div class="minute"><small>Min</small><span id="minutes">37</span></div><span class="planet">🪐</span>
+ </div>
+ <div class="tall">
+  <button class="raised focus" id="focus"><i class="wave"></i><span>Timing<strong>66%</strong></span></button>
+  <div class="raised tools"><button id="messages" class="bubble">•••</button><i class="line"></i><div class="calc"><button data-op="-">−</button><button data-op="+">+</button><button data-op="×">×</button><button data-op="÷">=</button></div></div>
+ </div>
+</section>
+<section class="shortcuts">
+ <button class="space" id="space"> <span>◉</span><b>✧　♧　🚀　✦</b><span>◉</span></button>
+ <button class="app" id="photo"><b>▣</b><small>Photo</small></button><button class="app" id="contacts"><b>♟</b><small>Contacts</small></button>
+</section>
+<section class="calendar"><div class="days" id="days"></div><div class="dates" id="dates"></div></section>
+<section class="middle">
+ <button class="battery" id="battery"><b>ϟ</b><small>Service</small><strong id="percent">90</strong><i class="battery-shell"><em id="fill"></em></i></button>
+ <div class="astronaut"><img src="assets/astronaut.svg" alt="Astronaut"></div>
+</section>
+<section class="bottom">
+ <button class="analog"><div class="dial"><span class="n n12">12</span><span class="n n1">1</span><span class="n n2">2</span><span class="n n3">3</span><span class="n n4">4</span><span class="n n5">5</span><span class="n n6">6</span><span class="n n7">7</span><span class="n n8">8</span><span class="n n9">9</span><span class="n n10">10</span><span class="n n11">11</span><i id="hh"></i><i id="mm"></i><b></b></div></button>
+ <button class="universe" id="universe"><span>The Universe</span><b>◉</b></button>
+</section>
+<footer class="dock"><button id="phone">☎</button><div class="dots"><b>⌃</b><span><i class="active"></i><i></i><i></i></span></div><button id="camera">◎</button></footer>
+<input type="file" id="picker" accept="image/*" hidden><div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="panel"><button id="close">×</button><h3 id="title"></h3><div id="body"></div></div></div>
+</main><script src="script.js"></script></body></html>
